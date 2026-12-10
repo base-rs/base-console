@@ -93,7 +93,8 @@ impl<W: Write + Send + 'static> Console<W> {
     where
         S: Subscriber + for<'lookup> LookupSpan<'lookup>,
     {
-        let format = self.format.resolve(self.terminal);
+        let configured = std::env::var("CONSOLE_OUTPUT").ok();
+        let format = self.format.resolve(self.terminal, configured.as_deref());
         let ansi = self.ansi.unwrap_or(self.terminal) && format == OutputFormat::Text;
         let formatter = ConsoleFormat {
             format,
