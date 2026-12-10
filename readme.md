@@ -2,7 +2,7 @@
 
 Automatic terminal and JSON diagnostics for Rust applications using `tracing`.
 
-Console chooses coloured, human-readable output when stderr is a terminal and newline-delimited JSON when it is redirected. Both formats preserve event fields, nested span context, and typed errors with their causes. Libraries continue using `tracing` directly; the application chooses its subscriber.
+Console chooses coloured, human-readable output when stderr is a terminal and newline-delimited JSON when it is redirected. Set `CONSOLE_OUTPUT=json` or `CONSOLE_OUTPUT=text` to choose instead, for example for a tool running in a pseudo-terminal that wants JSON; an application's explicit `with_format` still wins. Both formats preserve event fields, nested span context, and typed errors with their causes. Libraries continue using `tracing` directly; the application chooses its subscriber.
 
 ## Usage
 
