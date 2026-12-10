@@ -79,6 +79,11 @@ Prepare a release with `cargo bake cargo:release:patch` (or `minor`, `major`, or
 
 See [releases.md](releases.md) for the full release history.
 
+### v0.1.2
+
+- Let the `CONSOLE_OUTPUT` environment variable, `json` or `text`, choose the format that would otherwise follow whether stderr is a terminal. A format an application sets with `with_format` still wins, and other values are ignored.
+- Declare Rust 1.88 as the minimum supported version in `rust-version`, the version the Bake development tooling requires: with an older version, Cargo's version-aware resolver selected two `bake` versions for the private task package, which then failed to build.
+
 ### v0.1.1
 
 - Record integers wider than 64 bits as decimal strings by default, and add an optional `arbitrary-precision` feature that records them as JSON numbers.
