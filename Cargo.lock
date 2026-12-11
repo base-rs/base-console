@@ -25,15 +25,17 @@ checksum = "7d902e3d592a523def97af8f317b08ce16b7ab854c1985a0c671e6f15cebc236"
 
 [[package]]
 name = "bake"
-version = "0.20.1"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4d2ab164d941afcc49e5c790944f811001e1312922e0d045558f44574853ea7"
+checksum = "b392faa54f8bdfee4e98b3e7b692ad9676604658ba61bf0b70cda25c2999d21a"
 dependencies = [
  "bake-macros",
+ "base-console 0.1.2 (registry+https://github.com/rust-lang/crates.io-index)",
  "linkme",
  "serde",
  "serde_json",
- "toml_edit",
+ "tracing",
+ "unicode-width",
 ]
 
 [[package]]
@@ -81,9 +83,9 @@ dependencies = [
 
 [[package]]
 name = "bake-macros"
-version = "0.20.1"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b9ffa87220f54769e5a6dcef501cfd162edb2de7d5d85362364c9002aea73bee"
+checksum = "16d89548ca307074bd8230738a3ba59e9df5be10e7bd6c087bc74167873e6080"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -140,6 +142,19 @@ version = "0.1.2"
 dependencies = [
  "futures-lite",
  "log",
+ "serde_json",
+ "tracing",
+ "tracing-error",
+ "tracing-log",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "base-console"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "29de434bc531459bbc4a639223f691dbf3c874ff4bda6838a3fd167e7fc4d15d"
+dependencies = [
  "serde_json",
  "tracing",
  "tracing-error",
@@ -964,6 +979,12 @@ name = "unicode-properties"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "993ad287eb20e8ba755312801cfe1413e0f25d604075863acaddca10b04c1833"
+
+[[package]]
+name = "unicode-width"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557"
 
 [[package]]
 name = "untrusted"
