@@ -19,9 +19,6 @@ resolver = "3"
 [workspace.metadata.bake]
 manifest = "bake/Cargo.toml"
 
-[workspace.metadata.bake.release]
-reviewers = ["base-rs/maintainers"]
-
 [features]
 # Record integers wider than 64 bits as JSON numbers. Requires serde_json's `arbitrary_precision`, which changes how every serde_json user in the build handles numbers.
 arbitrary-precision = ["serde_json/arbitrary_precision"]
